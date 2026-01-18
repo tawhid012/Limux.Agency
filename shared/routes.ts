@@ -25,6 +25,13 @@ export const errorSchemas = {
 
 export const api = {
   inquiries: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/inquiries',
+      responses: {
+        200: z.array(z.custom<typeof inquiries.$inferSelect>()),
+      },
+    },
     create: {
       method: 'POST' as const,
       path: '/api/inquiries',
@@ -105,8 +112,3 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
   }
   return url;
 }
-
-// Type Helpers
-export type InquiryInput = z.infer<typeof api.inquiries.create.input>;
-export type ProjectInput = z.infer<typeof api.projects.create.input>;
-export type ReachOutInput = z.infer<typeof api.subscribers.reachOut.input>;

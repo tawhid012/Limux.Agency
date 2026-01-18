@@ -18,6 +18,7 @@ export const projects = pgTable("projects", {
   description: text("description").notNull(),
   category: text("category").notNull(),
   imageUrl: text("image_url").notNull(),
+  liveUrl: text("live_url"), // Added live project link
   caseStudyUrl: text("case_study_url"),
   isFeatured: boolean("is_featured").default(true),
 });
@@ -64,12 +65,19 @@ export const insertSubscriberSchema = createInsertSchema(subscribers).omit({
 
 export type Inquiry = typeof inquiries.$inferSelect;
 export type InsertInquiry = z.infer<typeof insertInquirySchema>;
+export type InquiryInput = InsertInquiry; // Fixed for LSP
 
 export type Project = typeof projects.$inferSelect;
 export type InsertProject = z.infer<typeof insertProjectSchema>;
+export type ProjectInput = InsertProject; // Fixed for LSP
 
 export type Testimonial = typeof testimonials.$inferSelect;
 export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
 
 export type Subscriber = typeof subscribers.$inferSelect;
 export type InsertSubscriber = z.infer<typeof insertSubscriberSchema>;
+
+export type ReachOutInput = {
+  subject: string;
+  content: string;
+}; // Fixed for LSP

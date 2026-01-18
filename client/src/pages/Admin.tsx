@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertProjectSchema, insertSubscriberSchema, type ReachOutInput } from "@shared/schema";
-import { api, buildUrl } from "@shared/routes";
+import { insertProjectSchema, type ReachOutInput, type Project } from "@shared/schema";
+import { api } from "@shared/routes";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -16,7 +16,7 @@ import {
   Form, FormControl, FormField, FormItem, FormLabel, FormMessage 
 } from "@/components/ui/form";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Loader2, Send, Plus, Users, Briefcase, Mail } from "lucide-react";
+import { Loader2, Send, Plus, Users, Briefcase, Mail, ExternalLink, MessageSquare } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 
 export default function Admin() {
@@ -24,12 +24,16 @@ export default function Admin() {
   const [activeTab, setActiveTab] = useState("projects");
 
   // Queries
-  const { data: projects, isLoading: projectsLoading } = useQuery({
+  const { data: projects, isLoading: projectsLoading } = useQuery<Project[]>({
     queryKey: [api.projects.list.path],
   });
 
   const { data: subscribers, isLoading: subscribersLoading } = useQuery({
     queryKey: [api.subscribers.list.path],
+  });
+
+  const { data: inquiries, isLoading: inquiriesLoading } = useQuery({
+    queryKey: [api.inquiries.list.path],
   });
 
   // Mutations
@@ -40,6 +44,7 @@ export default function Admin() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.projects.list.path] });
       toast({ title: "Success", description: "Project uploaded successfully" });
+      projectForm.reset();
     },
   });
 
@@ -49,6 +54,7 @@ export default function Admin() {
     },
     onSuccess: (res: any) => {
       toast({ title: "Sent", description: res.message });
+      reachOutForm.reset();
     },
   });
 
@@ -60,12 +66,13 @@ export default function Admin() {
       description: "",
       category: "",
       imageUrl: "",
+      liveUrl: "",
       caseStudyUrl: "",
       isFeatured: true,
     },
   });
 
-  const reachOutForm = useForm({
+  const reachOutForm = useForm<ReachOutInput>({
     defaultValues: {
       subject: "",
       content: "",
@@ -77,8 +84,8 @@ export default function Admin() {
       <Navigation />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <header className="mb-12">
-          <h1 className="text-4xl font-bold font-display mb-2">Admin Dashboard</h1>
-          <p className="text-muted-foreground">Manage your portfolio and connect with your clients.</p>
+          <h1 className="text-4xl font-bold font-display mb-2 text-white">Admin Dashboard</h1>
+          <p className="text-muted-foreground">Manage your portfolio, messages, and clients.</p>
         </header>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
@@ -86,6 +93,10 @@ export default function Admin() {
             <TabsTrigger value="projects" className="gap-2">
               <Briefcase className="w-4 h-4" />
               Projects
+            </TabsTrigger>
+            <TabsTrigger value="messages" className="gap-2">
+              <MessageSquare className="w-4 h-4" />
+              Messages
             </TabsTrigger>
             <TabsTrigger value="clients" className="gap-2">
               <Users className="w-4 h-4" />
@@ -97,7 +108,7 @@ export default function Admin() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <Card className="lg:col-span-1 bg-white/5 border-white/10 backdrop-blur-md">
                 <CardHeader>
-                  <CardTitle>New Project</CardTitle>
+                  <CardTitle className="text-white">New Project</CardTitle>
                   <CardDescription>Upload a new showcase project to your portfolio.</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -108,8 +119,8 @@ export default function Admin() {
                         name="title"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Title</FormLabel>
-                            <FormControl><Input placeholder="Project Title" {...field} className="bg-white/5 border-white/10" /></FormControl>
+                            <FormLabel className="text-white">Title</FormLabel>
+                            <FormControl><Input placeholder="Project Title" {...field} className="bg-white/5 border-white/10 text-white" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -119,8 +130,8 @@ export default function Admin() {
                         name="category"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Category</FormLabel>
-                            <FormControl><Input placeholder="e.g. Web Design" {...field} className="bg-white/5 border-white/10" /></FormControl>
+                            <FormLabel className="text-white">Category</FormLabel>
+                            <FormControl><Input placeholder="e.g. Web Design" {...field} className="bg-white/5 border-white/10 text-white" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -130,8 +141,19 @@ export default function Admin() {
                         name="imageUrl"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Image URL</FormLabel>
-                            <FormControl><Input placeholder="https://unsplash.com/..." {...field} className="bg-white/5 border-white/10" /></FormControl>
+                            <FormLabel className="text-white">Image URL</FormLabel>
+                            <FormControl><Input placeholder="https://unsplash.com/..." {...field} className="bg-white/5 border-white/10 text-white" /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={projectForm.control}
+                        name="liveUrl"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-white">Live Project Link</FormLabel>
+                            <FormControl><Input placeholder="https://..." {...field} className="bg-white/5 border-white/10 text-white" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -141,8 +163,8 @@ export default function Admin() {
                         name="description"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Description</FormLabel>
-                            <FormControl><Textarea placeholder="Short overview..." {...field} className="bg-white/5 border-white/10 min-h-[100px]" /></FormControl>
+                            <FormLabel className="text-white">Description</FormLabel>
+                            <FormControl><Textarea placeholder="Short overview..." {...field} className="bg-white/5 border-white/10 min-h-[100px] text-white" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -158,7 +180,7 @@ export default function Admin() {
 
               <Card className="lg:col-span-2 bg-white/5 border-white/10 backdrop-blur-md">
                 <CardHeader>
-                  <CardTitle>Portfolio Overview</CardTitle>
+                  <CardTitle className="text-white">Portfolio Overview</CardTitle>
                   <CardDescription>All your published work.</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -166,12 +188,17 @@ export default function Admin() {
                     <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {projects?.map((project: any) => (
+                      {projects?.map((project: Project) => (
                         <div key={project.id} className="p-4 rounded-xl bg-white/5 border border-white/5 flex gap-4">
                           <img src={project.imageUrl} className="w-20 h-20 rounded-lg object-cover" />
-                          <div>
+                          <div className="flex-1">
                             <h4 className="font-bold text-white">{project.title}</h4>
-                            <p className="text-xs text-muted-foreground">{project.category}</p>
+                            <p className="text-xs text-muted-foreground mb-2">{project.category}</p>
+                            {project.liveUrl && (
+                              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-primary flex items-center gap-1 hover:underline">
+                                <ExternalLink className="w-3 h-3" /> Live Link
+                              </a>
+                            )}
                           </div>
                         </div>
                       ))}
@@ -182,11 +209,44 @@ export default function Admin() {
             </div>
           </TabsContent>
 
+          <TabsContent value="messages" className="space-y-8">
+            <Card className="bg-white/5 border-white/10 backdrop-blur-md">
+              <CardHeader>
+                <CardTitle className="text-white">Client Messages</CardTitle>
+                <CardDescription>Direct inquiries from your contact form.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                {inquiriesLoading ? (
+                  <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
+                ) : (
+                  <div className="space-y-4">
+                    {inquiries?.map((inquiry: any) => (
+                      <div key={inquiry.id} className="p-6 rounded-2xl bg-white/5 border border-white/5">
+                        <div className="flex justify-between items-start mb-4">
+                          <div>
+                            <h4 className="font-bold text-white text-lg">{inquiry.name}</h4>
+                            <p className="text-sm text-primary">{inquiry.email}</p>
+                          </div>
+                          <span className="text-xs text-muted-foreground">
+                            {new Date(inquiry.createdAt).toLocaleDateString()}
+                          </span>
+                        </div>
+                        <p className="text-muted-foreground leading-relaxed italic">
+                          "{inquiry.projectBrief}"
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           <TabsContent value="clients" className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <Card className="lg:col-span-1 bg-white/5 border-white/10 backdrop-blur-md">
                 <CardHeader>
-                  <CardTitle>Reach Out</CardTitle>
+                  <CardTitle className="text-white">Reach Out</CardTitle>
                   <CardDescription>Send a mass update to all your registered clients.</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -197,8 +257,8 @@ export default function Admin() {
                         name="subject"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Subject</FormLabel>
-                            <FormControl><Input placeholder="Latest Update..." {...field} className="bg-white/5 border-white/10" /></FormControl>
+                            <FormLabel className="text-white">Subject</FormLabel>
+                            <FormControl><Input placeholder="Latest Update..." {...field} className="bg-white/5 border-white/10 text-white" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -208,8 +268,8 @@ export default function Admin() {
                         name="content"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Message Content</FormLabel>
-                            <FormControl><Textarea placeholder="Hi everyone..." {...field} className="bg-white/5 border-white/10 min-h-[200px]" /></FormControl>
+                            <FormLabel className="text-white">Message Content</FormLabel>
+                            <FormControl><Textarea placeholder="Hi everyone..." {...field} className="bg-white/5 border-white/10 min-h-[200px] text-white" /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -225,7 +285,7 @@ export default function Admin() {
 
               <Card className="lg:col-span-2 bg-white/5 border-white/10 backdrop-blur-md">
                 <CardHeader>
-                  <CardTitle>Client Directory</CardTitle>
+                  <CardTitle className="text-white">Client Directory</CardTitle>
                   <CardDescription>Subscribed clients and past inquiries.</CardDescription>
                 </CardHeader>
                 <CardContent>

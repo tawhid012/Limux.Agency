@@ -8,6 +8,7 @@ import {
 } from "@shared/schema";
 
 export interface IStorage {
+  getInquiries(): Promise<Inquiry[]>;
   createInquiry(inquiry: InsertInquiry): Promise<Inquiry>;
   getProjects(): Promise<Project[]>;
   createProject(project: InsertProject): Promise<Project>;
@@ -18,6 +19,10 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
+  async getInquiries(): Promise<Inquiry[]> {
+    return await db.select().from(inquiries);
+  }
+
   async createInquiry(inquiry: InsertInquiry): Promise<Inquiry> {
     const [newInquiry] = await db.insert(inquiries).values(inquiry).returning();
     return newInquiry;

@@ -10,6 +10,11 @@ export async function registerRoutes(
 ): Promise<Server> {
   
   // Inquiries
+  app.get(api.inquiries.list.path, async (req, res) => {
+    const inquiries = await storage.getInquiries();
+    res.json(inquiries);
+  });
+
   app.post(api.inquiries.create.path, async (req, res) => {
     try {
       const input = api.inquiries.create.input.parse(req.body);
