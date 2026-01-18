@@ -41,7 +41,7 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="text-2xl font-bold font-display tracking-tighter text-white hover:opacity-80 transition-opacity">
-          LIMUX<span className="text-primary">.</span>
+          Limux.agency
         </Link>
 
         {/* Desktop Nav */}

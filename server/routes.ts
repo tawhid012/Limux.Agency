@@ -32,10 +32,65 @@ export async function registerRoutes(
     res.json(projects);
   });
 
+  app.post(api.projects.create.path, async (req, res) => {
+    try {
+      const input = api.projects.create.input.parse(req.body);
+      const project = await storage.createProject(input);
+      res.status(201).json(project);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
   // Testimonials
   app.get(api.testimonials.list.path, async (req, res) => {
     const testimonials = await storage.getTestimonials();
     res.json(testimonials);
+  });
+
+  // Subscribers
+  app.get(api.subscribers.list.path, async (req, res) => {
+    const subscribers = await storage.getSubscribers();
+    res.json(subscribers);
+  });
+
+  app.post(api.subscribers.subscribe.path, async (req, res) => {
+    try {
+      const input = api.subscribers.subscribe.input.parse(req.body);
+      const subscriber = await storage.createSubscriber(input);
+      res.status(201).json(subscriber);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  app.post(api.subscribers.reachOut.path, async (req, res) => {
+    try {
+      const input = api.subscribers.reachOut.input.parse(req.body);
+      // In a real app, this would send emails. For now, we simulate success.
+      console.log(`Simulating reach out to all subscribers: ${input.subject}`);
+      res.json({ success: true, message: "Emails queued for delivery" });
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
   });
 
   // Seed Data
@@ -87,7 +142,7 @@ async function seedDatabase() {
         role: "CMO",
         company: "TechFlow",
         country: "USA",
-        content: "Limux transformed our digital presence. The conversion rates doubled within a month.",
+        content: "Limux.agency transformed our digital presence. The conversion rates doubled within a month.",
         avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200",
       },
       {

@@ -32,6 +32,14 @@ export const testimonials = pgTable("testimonials", {
   avatarUrl: text("avatar_url"),
 });
 
+export const subscribers = pgTable("subscribers", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  name: text("name"),
+  status: text("status").default("active"), // active, unsubscribed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // === SCHEMAS ===
 
 export const insertInquirySchema = createInsertSchema(inquiries).omit({ 
@@ -47,6 +55,11 @@ export const insertTestimonialSchema = createInsertSchema(testimonials).omit({
   id: true 
 });
 
+export const insertSubscriberSchema = createInsertSchema(subscribers).omit({
+  id: true,
+  createdAt: true
+});
+
 // === EXPLICIT TYPES ===
 
 export type Inquiry = typeof inquiries.$inferSelect;
@@ -57,3 +70,6 @@ export type InsertProject = z.infer<typeof insertProjectSchema>;
 
 export type Testimonial = typeof testimonials.$inferSelect;
 export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
+
+export type Subscriber = typeof subscribers.$inferSelect;
+export type InsertSubscriber = z.infer<typeof insertSubscriberSchema>;

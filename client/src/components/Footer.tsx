@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
           <div className="col-span-1 md:col-span-1">
             <Link href="/" className="text-2xl font-bold font-display tracking-tighter text-white mb-6 block">
-              LIMUX<span className="text-primary">.</span>
+              Limux.agency
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
               We build digital experiences that move the world forward. Strategy, design, and technology combined.

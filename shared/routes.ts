@@ -1,5 +1,14 @@
 import { z } from 'zod';
-import { insertInquirySchema, insertProjectSchema, insertTestimonialSchema, inquiries, projects, testimonials } from './schema';
+import { 
+  insertInquirySchema, 
+  insertProjectSchema, 
+  insertTestimonialSchema, 
+  insertSubscriberSchema,
+  inquiries, 
+  projects, 
+  testimonials,
+  subscribers
+} from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -34,6 +43,15 @@ export const api = {
         200: z.array(z.custom<typeof projects.$inferSelect>()),
       },
     },
+    create: {
+      method: 'POST' as const,
+      path: '/api/projects',
+      input: insertProjectSchema,
+      responses: {
+        201: z.custom<typeof projects.$inferSelect>(),
+        400: errorSchemas.validation,
+      },
+    },
   },
   testimonials: {
     list: {
@@ -44,6 +62,36 @@ export const api = {
       },
     },
   },
+  subscribers: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/subscribers',
+      responses: {
+        200: z.array(z.custom<typeof subscribers.$inferSelect>()),
+      },
+    },
+    subscribe: {
+      method: 'POST' as const,
+      path: '/api/subscribers',
+      input: insertSubscriberSchema,
+      responses: {
+        201: z.custom<typeof subscribers.$inferSelect>(),
+        400: errorSchemas.validation,
+      },
+    },
+    reachOut: {
+      method: 'POST' as const,
+      path: '/api/subscribers/reach-out',
+      input: z.object({
+        subject: z.string(),
+        content: z.string(),
+      }),
+      responses: {
+        200: z.object({ success: z.boolean(), message: z.string() }),
+        400: errorSchemas.validation,
+      },
+    }
+  }
 };
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {
@@ -60,3 +108,5 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
 
 // Type Helpers
 export type InquiryInput = z.infer<typeof api.inquiries.create.input>;
+export type ProjectInput = z.infer<typeof api.projects.create.input>;
+export type ReachOutInput = z.infer<typeof api.subscribers.reachOut.input>;

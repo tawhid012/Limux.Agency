@@ -42,7 +42,7 @@ export default function Home() {
               <span className="text-gradient-primary">DIGITAL DREAMS</span>
             </h1>
             <p className="max-w-2xl mx-auto text-lg sm:text-xl text-muted-foreground mb-12 leading-relaxed">
-              Limux is a creative powerhouse crafting world-class digital experiences, 
+              Limux.agency is a creative powerhouse crafting world-class digital experiences, 
               branding, and strategies for forward-thinking companies.
             </p>
             

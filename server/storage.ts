@@ -1,9 +1,10 @@
 import { db } from "./db";
 import { 
-  inquiries, projects, testimonials,
+  inquiries, projects, testimonials, subscribers,
   type Inquiry, type InsertInquiry,
   type Project, type InsertProject,
-  type Testimonial, type InsertTestimonial
+  type Testimonial, type InsertTestimonial,
+  type Subscriber, type InsertSubscriber
 } from "@shared/schema";
 
 export interface IStorage {
@@ -12,6 +13,8 @@ export interface IStorage {
   createProject(project: InsertProject): Promise<Project>;
   getTestimonials(): Promise<Testimonial[]>;
   createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial>;
+  getSubscribers(): Promise<Subscriber[]>;
+  createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -36,6 +39,15 @@ export class DatabaseStorage implements IStorage {
   async createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial> {
     const [newTestimonial] = await db.insert(testimonials).values(testimonial).returning();
     return newTestimonial;
+  }
+
+  async getSubscribers(): Promise<Subscriber[]> {
+    return await db.select().from(subscribers);
+  }
+
+  async createSubscriber(subscriber: InsertSubscriber): Promise<Subscriber> {
+    const [newSubscriber] = await db.insert(subscribers).values(subscriber).returning();
+    return newSubscriber;
   }
 }
 
