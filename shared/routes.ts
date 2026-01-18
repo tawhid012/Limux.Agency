@@ -7,7 +7,10 @@ import {
   inquiries, 
   projects, 
   testimonials,
-  subscribers
+  subscribers,
+  type InquiryInput,
+  type ProjectInput,
+  type ReachOutInput
 } from './schema';
 
 export const errorSchemas = {
@@ -112,3 +115,6 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
   }
   return url;
 }
+
+// Re-export types from schema to fix frontend imports
+export type { InquiryInput, ProjectInput, ReachOutInput };

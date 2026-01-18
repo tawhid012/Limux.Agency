@@ -28,8 +28,18 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         />
 
         {/* Floating Action Button style link */}
-        <div className="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-full opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-          <ArrowUpRight className="w-5 h-5 text-white" />
+        <div className="absolute top-4 right-4 z-20 flex gap-2">
+          {project.liveUrl && (
+            <a 
+              href={project.liveUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-full opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-primary/50"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <ArrowUpRight className="w-5 h-5 text-white" />
+            </a>
+          )}
         </div>
       </div>
 

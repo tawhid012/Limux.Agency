@@ -65,11 +65,11 @@ export const insertSubscriberSchema = createInsertSchema(subscribers).omit({
 
 export type Inquiry = typeof inquiries.$inferSelect;
 export type InsertInquiry = z.infer<typeof insertInquirySchema>;
-export type InquiryInput = InsertInquiry; // Fixed for LSP
+export type InquiryInput = InsertInquiry;
 
 export type Project = typeof projects.$inferSelect;
 export type InsertProject = z.infer<typeof insertProjectSchema>;
-export type ProjectInput = InsertProject; // Fixed for LSP
+export type ProjectInput = InsertProject;
 
 export type Testimonial = typeof testimonials.$inferSelect;
 export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
@@ -80,4 +80,4 @@ export type InsertSubscriber = z.infer<typeof insertSubscriberSchema>;
 export type ReachOutInput = {
   subject: string;
   content: string;
-}; // Fixed for LSP
+};

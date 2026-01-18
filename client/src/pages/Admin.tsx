@@ -220,7 +220,7 @@ export default function Admin() {
                   <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
                 ) : (
                   <div className="space-y-4">
-                    {inquiries?.map((inquiry: any) => (
+                    {Array.isArray(inquiries) && inquiries.map((inquiry: any) => (
                       <div key={inquiry.id} className="p-6 rounded-2xl bg-white/5 border border-white/5">
                         <div className="flex justify-between items-start mb-4">
                           <div>
@@ -236,6 +236,9 @@ export default function Admin() {
                         </p>
                       </div>
                     ))}
+                    {(!inquiries || (Array.isArray(inquiries) && inquiries.length === 0)) && (
+                      <p className="text-center text-muted-foreground py-12">No messages yet.</p>
+                    )}
                   </div>
                 )}
               </CardContent>
@@ -302,7 +305,7 @@ export default function Admin() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-white/5">
-                          {subscribers?.map((sub: any) => (
+                          {Array.isArray(subscribers) && subscribers.map((sub: any) => (
                             <tr key={sub.id}>
                               <td className="py-4 text-white">{sub.email}</td>
                               <td className="py-4">
