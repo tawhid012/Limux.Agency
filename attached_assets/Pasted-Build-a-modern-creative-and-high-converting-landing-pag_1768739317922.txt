@@ -1,0 +1,84 @@
+Build a modern, creative, and high-converting landing page for a global creative studio named Limux.agency.
+Limux.agency works with clients worldwide and specializes in web development, UI/UX design, branding, SEO, and digital experiences.
+Overall Style & Vibe
+Ultra-modern, premium, creative studio aesthetic
+Dark + light contrast theme (soft gradients, glassmorphism allowed)
+Smooth animations, subtle motion, scroll effects
+Clean typography, bold headlines
+Looks like a top-tier global agency, not a local freelancer site
+Tech Stack
+HTML5, CSS3, JavaScript (or React if needed)
+Tailwind CSS preferred
+Fully responsive (mobile-first)
+Fast loading & SEO-friendly
+HERO SECTION (Must be powerful)
+Big bold headline like:
+“We Build Digital Experiences That Move the World.”
+Subtext:
+A global creative studio crafting websites, brands, and products that actually convert.
+Primary CTA: “Start a Project”
+Secondary CTA: “View Our Work”
+Background:
+Animated gradient OR abstract 3D shapes OR motion video background
+Include a short looping hero video or animated visual placeholder
+TRUST & GLOBAL REACH
+Section showing:
+“Trusted by clients across 10+ countries”
+World map illustration or animated globe
+Minimal logos or placeholders for brands
+SERVICES SECTION
+Show services in creative cards with hover effects
+Services to include:
+🌐 Web Design & Development
+🎨 UI/UX Design
+🚀 Branding & Identity
+🔍 SEO & Performance Optimization
+⚡ Landing Pages & Funnels
+Each service card should have:
+Icon
+Short punchy description
+Micro-animation on hover
+FEATURED WORK / PORTFOLIO
+Grid-based portfolio layout
+Each project card:
+Image or video thumbnail placeholder
+Project name + short description
+Hover reveal animation
+Add “View Case Study” button
+WHY LIMUX SECTION
+Creative storytelling section
+Points like:
+Strategy first, design second
+Conversion-focused builds
+Fast, scalable, future-ready
+Global mindset, local precision
+PROCESS SECTION
+Show a clean step-by-step flow:
+Discover
+Design
+Build
+Launch
+Scale
+Use timeline or horizontal scroll animation
+TESTIMONIALS
+Modern testimonial cards
+Client photo placeholder
+Name, role, country
+Smooth slider animation
+CALL TO ACTION (Very Strong)
+Big section with:
+“Let’s Build Something Legendary.”
+CTA button: “Get in Touch”
+Minimal form (Name, Email, Project Brief)
+FOOTER
+Limux.agency logo
+Quick links
+Social icons (Instagram, LinkedIn, Twitter)
+Copyright © Limux.agency
+Extra Requirements
+Add smooth scrolling
+Add subtle page transitions
+Use placeholder images & videos that can be replaced later
+Write clean, commented, production-ready code
+Make everything feel inspiring, confident, and global
+Generate the complete working code, not just UI mockups.
